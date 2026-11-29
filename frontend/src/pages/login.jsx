@@ -4,7 +4,7 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 function Login() {
     const navigate = useNavigate();
     const location = useLocation();
-    const registerdata = location.state;
+    const registerdata = location.state?.registerdata;
 
     const [logindata, setLogindata] = useState({ email: "", password: "" });
 
@@ -15,7 +15,6 @@ function Login() {
     function handleSubmit(e) {
         e.preventDefault();
         if (
-            registerdata &&
             logindata.email === registerdata.email &&
             logindata.password === registerdata.password
         ) {
