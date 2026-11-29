@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
-
+import toast from "react-hot-toast";
 function Login() {
     const navigate = useNavigate();
     const location = useLocation();
@@ -18,12 +18,12 @@ function Login() {
             logindata.email === registerdata.email &&
             logindata.password === registerdata.password
         ) {
-            alert("Login successful");
+            toast.success("Login successful");
             console.log(logindata);
             navigate("/dashboard",
                  { state: logindata });
         } else {
-            alert("Invalid email or password");
+            toast.error("Invalid email or password");
         }
     }
 

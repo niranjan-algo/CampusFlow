@@ -21,11 +21,16 @@ import ReturnEquipments from "./pages/manager/return-equipments";
 import PendingApprovals from "./pages/manager/pending-approvals";
 import FaultReports from "./pages/manager/fault-reports";
 import MaintenanceList from "./pages/manager/maintenance-list";
+import Navbar from "./components/navbar";
+import { Toaster }from "react-hot-toast";
 function App() {
  return (
+    <>
+    <Toaster position="top-center"/>
   <BrowserRouter>
    <Routes>
     <Route path="/" element={<Register />} />
+    <Route path="/navbar" element={<Navbar/>}/>
     <Route path="/login" element={<Login />} />
     <Route path="/dashboard" element={<Dashboard />} />
     <Route path="/browse-equipments" element={<BrowseEquipments />} />
@@ -51,6 +56,7 @@ function App() {
     <Route path="/manager/maintenance-list" element={<MaintenanceList />} />
    </Routes>
   </BrowserRouter>
+  </>
  );
 }
 

@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate, Link } from "react-router-dom";
 import { authschema } from "../components/validators/authschema";
+import toast from "react-hot-toast";
 function Register() {
     const navigate = useNavigate();
     const {register,handleSubmit,
@@ -11,7 +12,7 @@ function Register() {
     });
     function print(data) {
         console.log(data);
-        alert("Registration successful");
+        toast.success("Registration successful");
         navigate("/login", { state: { registerdata: data } });
     }
     return (
