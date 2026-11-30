@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate, Link } from "react-router-dom";
 import { authschema } from "../components/validators/authschema";
 import toast from "react-hot-toast";
+import API from "../components/api";
 function Register() {
     const navigate = useNavigate();
     const {register,handleSubmit,
@@ -10,14 +11,25 @@ function Register() {
     } = useForm({
         resolver: zodResolver(authschema)
     });
-    function print(data) {
-        console.log(data);
-        toast.success("Registration successful");
-        navigate("/login", { state: { registerdata: data } });
+ const onSubmit = async (data)=>{
+        try{
+            const response = await API.post("/api/user/register",
+                data
+            )
+            if(response.data.success===true){
+                alert("register success");
+                navigate("/login")
+            }else{
+                console.log(response.data)
+            }
+        }catch(error){
+            console.log(error.response.data)
+        }
+       
     }
     return (
         <div className="min-h-screen flex items-center justify-center bg-olive-100 p-4">
-            <form onSubmit={handleSubmit(print)} className="w-full max-w-md space-y-3 bg-olive-200 p-8 shadow-lg">
+            <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md space-y-3 bg-olive-200 p-8 shadow-lg">
                 <h1 className="text-center text-3xl font-bold text-slate-400">CampusFlow Register</h1>
                 <label htmlFor="name" className="block">Name</label>
                 <input {...register("name")} placeholder="Enter your name" id="name" className="w-full rounded-lg border p-2" />

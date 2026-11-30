@@ -29,7 +29,7 @@ function App() {
     <Toaster position="top-center"/>
   <BrowserRouter>
    <Routes>
-    <Route path="/" element={<Register />} />
+    <Route path="/register" element={<Register />} />
     <Route path="/navbar" element={<Navbar/>}/>
     <Route path="/login" element={<Login />} />
     <Route path="/dashboard" element={<Dashboard />} />

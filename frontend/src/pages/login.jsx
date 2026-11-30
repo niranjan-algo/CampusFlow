@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import toast from "react-hot-toast";
+import API from "../components/api";
 function Login() {
     const navigate = useNavigate();
     const location = useLocation();
@@ -12,21 +13,18 @@ function Login() {
         setLogindata({ ...logindata,
         [e.target.name]: e.target.value });
     }
-    function handleSubmit(e) {
+   const handleSubmit = async (e) => {
         e.preventDefault();
-        if (
-            logindata.email === registerdata.email &&
-            logindata.password === registerdata.password
-        ) {
-            toast.success("Login successful");
-            console.log(logindata);
-            navigate("/dashboard",
-                 { state: logindata });
-        } else {
-            toast.error("Invalid email or password");
-        }
+    try{
+      const response = await API.post("/api/user/login", logindata)
+      if(response.data.success === true){
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})
+      }
+    } catch(error){
+      console.log(error.response.data);
     }
-
+}
     return (
         <div className="min-h-screen flex items-center justify-center bg-olive-100 p-4">
             <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4 bg-olive-300 p-8 shadow-xl">
