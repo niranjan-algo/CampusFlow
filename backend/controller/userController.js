@@ -1,49 +1,68 @@
+const bcrypt = require("bcrypt")
 const User = require("../models/user")
 
 const registerUser = async(req, res) => {
     try {
-        const { name, email, password, rollNumber } = req.body
-        if (!name || !email || !password || !rollNumber) {
+        const { name, email, password, rollNumber } = req.body || {}
+        if (
+            typeof name !== "string" ||
+            typeof email !== "string" ||
+            typeof password !== "string" ||
+            typeof rollNumber !== "string" ||
+            !name.trim() ||
+            !email.trim() ||
+            !password ||
+            !rollNumber.trim()
+        ) {
             return res.status(400).json({
                 success: false,
-                message: "All Fields are required"
+                message: "All fields are required"
             })
         }
-        const existinguser = await User.findOne({ email })
-        console.log(existinguser)
+
+        const normalizedEmail = email.trim().toLowerCase()
+        const existinguser = await User.findOne({ email: normalizedEmail })
         if (existinguser) {
             return res.status(409).json({
                 success: false,
-                message: "Email already exist"
+                message: "Email already exists"
             })
         }
+
+        const hashedpassword = await bcrypt.hash(password, 10)
         const data = new User({
-            name,
-            email,
-            password,
-            rollNumber
+            name: name.trim(),
+            email: normalizedEmail,
+            password: hashedpassword,
+            rollNumber: rollNumber.trim()
         })
 
         await data.save()
         res.status(200).json({
             success: true,
             message: "Data stored successfully",
-            data: data
+            data: {
+                id: data._id,
+                name: data.name,
+                email: data.email,
+                rollNumber: data.rollNumber
+            }
         })
 
     } catch (error) {
+        console.error("Registration failed:", error)
         res.status(500).json({
             success: false,
-            message: "Registration Failed",
-            data: error
+            message: "Registration failed"
         })
 
     }
 }
+
+
 const loginUser = async(req, res) => {
     try {
         const { email, password } = req.body;
-
         const user = await User.findOne({ email })
         if (!user) {
             return res.status(400).json({
@@ -51,10 +70,13 @@ const loginUser = async(req, res) => {
                 message: "no user id found"
             })
         }
-        if (user.password !== password) {
+
+        const validpassword = await bcrypt.compare(password, user.password)
+
+        if (!validpassword) {
             return res.status(400).json({
                 success: false,
-                message: "password is wrong"
+                message: "password is wrong",
             })
         }
 
@@ -64,7 +86,6 @@ const loginUser = async(req, res) => {
             user: {
                 id: user._id,
                 name: user.name,
-                password: user.password,
                 email: user.email,
                 rollNumber: user.rollNumber
             }
@@ -77,5 +98,22 @@ const loginUser = async(req, res) => {
     }
 }
 
+const getUser = async(req, res) => {
+    try {
+        const users = await User.find().select("-password")
+        res.status(200).json({
+            success: true,
+            message: "data fetched",
+            data: users,
+        })
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        })
+    }
+}
 
-module.exports = { registerUser, loginUser };
+
+
+module.exports = { registerUser, loginUser, getUser };
