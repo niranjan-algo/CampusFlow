@@ -40,9 +40,9 @@ function Register() {
                 <label htmlFor="password" className="block">Password</label>
                 <input type="password" {...register("password")} placeholder="Enter your password" id="password" className="w-full rounded-lg border p-2" />
                 <p>{errors.password?.message}</p>
-                <label htmlFor="age" className="block">Age</label>
-                <input type="number" {...register("age")} placeholder="Enter your age" id="age" className="w-full rounded-lg border p-2" />
-                <p>{errors.age?.message}</p>
+                <label htmlFor="rollNumber" className="block">Roll Number</label>
+                <input type="text" {...register("rollNumber")} placeholder="Enter your roll number" id="rollNumber" className="w-full rounded-lg border p-2" />
+                <p>{errors.rollNumber?.message}</p>
                 <button className="w-full rounded-lg bg-slate-600 p-2 font-semibold text-black">Register</button>
                 <p className="text-center text-sm">Already registered?
                     <Link to="/login" className="text-blue-700 underline">Login</Link>

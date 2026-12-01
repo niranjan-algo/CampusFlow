@@ -2,8 +2,8 @@ const User = require("../models/user")
 
 const registerUser = async(req, res) => {
     try {
-        const { name, email, password, age } = req.body
-        if (!name || !email || !password || !age) {
+        const { name, email, password, rollNumber } = req.body
+        if (!name || !email || !password || !rollNumber) {
             return res.status(400).json({
                 success: false,
                 message: "All Fields are required"
@@ -12,7 +12,7 @@ const registerUser = async(req, res) => {
         const existinguser = await User.findOne({ email })
         console.log(existinguser)
         if (existinguser) {
-            returnres.status(409).json({
+            return res.status(409).json({
                 success: false,
                 message: "Email already exist"
             })
@@ -21,7 +21,7 @@ const registerUser = async(req, res) => {
             name,
             email,
             password,
-            age
+            rollNumber
         })
 
         await data.save()
@@ -66,7 +66,7 @@ const loginUser = async(req, res) => {
                 name: user.name,
                 password: user.password,
                 email: user.email,
-                age: user.age
+                rollNumber: user.rollNumber
             }
         })
     } catch (error) {
