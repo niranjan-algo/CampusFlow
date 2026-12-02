@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
-import toast from "react-hot-toast";
 import API from "../components/api";
 function Login() {
     const navigate = useNavigate();
     const location = useLocation();
-    const registerdata = location.state?.registerdata;
+    const registerdata = location.state;
 
     const [logindata, setLogindata] = useState({ email: "", password: "" });
 

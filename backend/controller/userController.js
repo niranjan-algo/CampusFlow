@@ -1,64 +1,61 @@
 const bcrypt = require("bcrypt")
 const User = require("../models/user")
-
+const jwt = require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
 const registerUser = async(req, res) => {
     try {
-        const { name, email, password, rollNumber } = req.body || {}
-        if (
-            typeof name !== "string" ||
-            typeof email !== "string" ||
-            typeof password !== "string" ||
-            typeof rollNumber !== "string" ||
-            !name.trim() ||
-            !email.trim() ||
-            !password ||
-            !rollNumber.trim()
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: "All fields are required"
-            })
-        }
-
-        const normalizedEmail = email.trim().toLowerCase()
-        const existinguser = await User.findOne({ email: normalizedEmail })
+        const { name, email, password, rollNumber } = req.body
+            // if (!name || !email || !password || !age) {
+            //return res.status(400).json({
+            //success: false,
+            //  message: "All Fields are required"
+            //})
+            //   }
+        const existinguser = await User.findOne({ email })
+        console.log(existinguser)
         if (existinguser) {
             return res.status(409).json({
                 success: false,
-                message: "Email already exists"
+                message: "Email already exist"
             })
         }
-
         const hashedpassword = await bcrypt.hash(password, 10)
         const data = new User({
-            name: name.trim(),
-            email: normalizedEmail,
+            name,
+            email,
             password: hashedpassword,
-            rollNumber: rollNumber.trim()
+            rollNumber,
         })
 
         await data.save()
         res.status(200).json({
             success: true,
             message: "Data stored successfully",
-            data: {
-                id: data._id,
-                name: data.name,
-                email: data.email,
-                rollNumber: data.rollNumber
-            }
+            data: data
         })
 
     } catch (error) {
-        console.error("Registration failed:", error)
+        if (error.name === "ValidationError") {
+            return res.status(400).json({
+                success: false,
+                message: error.message,
+            })
+        }
+        if (error.code === 11000) {
+            return res.status(409).json({
+                success: false,
+                message: "Email already exist",
+            })
+        }
         res.status(500).json({
             success: false,
-            message: "Registration failed"
+            message: "Registration Failed",
+            data: error
         })
 
     }
 }
-
 
 const loginUser = async(req, res) => {
     try {
@@ -79,7 +76,14 @@ const loginUser = async(req, res) => {
                 message: "password is wrong",
             })
         }
-
+        const token = jwt.sign({
+                id: user._id,
+                role: "user",
+            },
+            process.env.JWT_SECRETS, {
+                expiresIn: "1d",
+            }
+        )
         res.status(200).json({
             success: true,
             message: "login success",
@@ -87,6 +91,7 @@ const loginUser = async(req, res) => {
                 id: user._id,
                 name: user.name,
                 email: user.email,
+                token: token,
                 rollNumber: user.rollNumber
             }
         })
