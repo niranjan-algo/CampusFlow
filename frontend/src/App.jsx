@@ -42,7 +42,7 @@ function App() {
     <Route path="/admin" element={<AdminLayout />}>
      <Route path="/admin" element={<AdminDashboard />} />
      <Route path="Adminlayout" element={<AdminLayout />} />
-     <Route path="admin-dashboard" element={<AdminDashboard />} />
+     <Route path="admindashboard" element={<AdminDashboard />} />
      <Route path="manage-equipment" element={<ManageEquipment />} />
      <Route path="manage-users" element={<ManageUser />} />
      <Route path="reports" element={<Reports />} />

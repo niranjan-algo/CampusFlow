@@ -1,25 +1,36 @@
 import { useState } from "react";
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import API from "../components/api";
-function Login() {
-    const navigate = useNavigate();
-    const location = useLocation();
+import {jwtDecode} from "jwt-decode";
+function Login(){
+    const navigate=useNavigate();
+    const location=useLocation();
     const registerdata = location.state;
+ //const[email,setEmail]=useState("")
+    //const[pass,setPass]=useState("")
+    const [logindata, setLogindata] = useState({email: "",password: ""});
+    function handlechange(e){
+         setLogindata({...logindata,[e.target.name]:e.target.value})
+}
 
-    const [logindata, setLogindata] = useState({ email: "", password: "" });
-
-    function handlechange(e) {
-        setLogindata({ ...logindata,
-        [e.target.name]: e.target.value });
-    }
-   const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
         e.preventDefault();
     try{
-      const response = await API.post("/api/user/login", logindata)
+      const response = await API.post("/api/auth/login", logindata)
       if(response.data.success === true){
+        localStorage.setItem("token",response.data.token)
+        const decode=jwtDecode(response.data.token)
+        console.log(decode)
+        if(decode.role==="admin"){
         alert("login success");
-        navigate("/dashboard", {state: response.data.user})
+        navigate("/admin/admindashboard", {state: response.data.user})
       }
+      else{
+        alert("login Success")
+        navigate("/dashboard",{state:response.data.user})
+      }
+      console.log("Login response:",response.data);
+    }
     } catch(error){
       console.log(error.response.data);
     }
@@ -33,8 +44,8 @@ function Login() {
                 <label htmlFor ="password" className="block">Password</label>
                 <input type="password" name="password" id="password" required onChange={handlechange} placeholder="Enter your password" className="w-full rounded-xl border p-2" />
                 <button className="w-full rounded-lg bg-slate-400 p-2 font-semibold text-black">Login</button>
-                <p className="text-center text-sm">New user?
-                   <Link to="/" className="text-blue-700 underline">Register</Link>
+                               <p className="text-center text-sm">New User
+                    <Link to="/register" className="text-blue-700 underline">Register</Link>
                 </p>
             </form>
         </div>

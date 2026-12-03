@@ -22,6 +22,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         minlength: [7, "Roll number should be at least 7 characters"]
+    },
+    role: {
+        type: String,
+        default: "user",
     }
 })
 

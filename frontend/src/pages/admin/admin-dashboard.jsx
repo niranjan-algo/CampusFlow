@@ -6,7 +6,7 @@ function AdminDashboard() {
       useEffect( () => {
     const getdata = async()=>{
         try {
-      const response = await API.get("/api/user/getUser");
+      const response = await API.get("/api/user/getUserbyId");
       if (response.data.success === true) {
         setUserdata(response.data.data);
       } else {
