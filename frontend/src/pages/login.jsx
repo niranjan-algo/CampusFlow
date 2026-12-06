@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate ,Link } from "react-router-dom";
 import API from "../components/api";
 import {jwtDecode} from "jwt-decode";
 function Login(){
@@ -14,27 +14,27 @@ function Login(){
 }
 
 const handleSubmit = async (e) => {
-        e.preventDefault();
-    try{
-      const response = await API.post("/api/auth/login", logindata)
-      if(response.data.success === true){
-        localStorage.setItem("token",response.data.token)
-        const decode=jwtDecode(response.data.token)
-        console.log(decode)
-        if(decode.role==="admin"){
-        alert("login success");
-        navigate("/admin/admindashboard", {state: response.data.user})
+  e.preventDefault();
+  try {
+    const response = await API.post("/api/auth/login", logindata);
+
+    if (response.data.success === true) {
+      localStorage.setItem("token", response.data.token);
+      const decode = jwtDecode(response.data.token);
+      console.log(decode);
+      alert("Login success");
+      if (decode.role === "admin") {
+        navigate("/admin/admindashboard", { state: response.data.user });
+      } else {
+        navigate("/dashboard", { state: response.data.user });
       }
-      else{
-        alert("login Success")
-        navigate("/dashboard",{state:response.data.user})
-      }
-      console.log("Login response:",response.data);
+       console.log("Login response:",response.data);
     }
-    } catch(error){
-      console.log(error.response.data);
-    }
-}
+  } catch (error) {
+    console.error(error.response.data);
+  }
+};
+
     return (
         <div className="min-h-screen flex items-center justify-center bg-olive-100 p-4">
             <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4 bg-olive-300 p-8 shadow-xl">

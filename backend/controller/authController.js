@@ -57,7 +57,7 @@ const registerUser = async(req, res) => {
     }
 }
 
-const loginUser = async(req, res) => {
+const loginUser = async(req, res, next) => {
     try {
         const { email, password } = req.body;
         const user = await User.findOne({ email })
@@ -96,9 +96,7 @@ const loginUser = async(req, res) => {
             }
         })
     } catch (error) {
-
         next(error)
-
     }
 }
 

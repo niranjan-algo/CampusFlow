@@ -16,6 +16,22 @@ app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes)
 app.use(errormiddleware)
 
+const
+    corsOptions = {
+        origin: function(origin, callback) {
+            if (!origin) {
+                return callback(null, true)
+            }
+            if (allowedorigins.includes(origin)) {
+                callback(null, true);
+            } else {
+                callback(new Error("Not allowed by CORS"))
+            }
+        },
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+    };
+app.use(cors(corsOptions))
 app.get("/api/get", (req, res) => {
     res.status(200).json({
         success: true,
@@ -23,6 +39,6 @@ app.get("/api/get", (req, res) => {
     })
 })
 
-app.listen(5001, () =>
-    console.log("Server is running in 5001")
+app.listen(5000, () =>
+    console.log("Server is running in 5000")
 )
