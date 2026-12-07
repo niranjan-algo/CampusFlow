@@ -19,8 +19,8 @@ const handleSubmit = async (e) => {
     const response = await API.post("/api/auth/login", logindata);
 
     if (response.data.success === true) {
-      localStorage.setItem("token", response.data.token);
-      const decode = jwtDecode(response.data.token);
+      localStorage.setItem("token", response.data.user.token);
+      const decode = jwtDecode(response.data.user.token);
       console.log(decode);
       alert("Login success");
       if (decode.role === "admin") {
@@ -31,7 +31,7 @@ const handleSubmit = async (e) => {
        console.log("Login response:",response.data);
     }
   } catch (error) {
-    console.error(error.response.data);
+    console.error(error.response?.data || error.message );
   }
 };
 

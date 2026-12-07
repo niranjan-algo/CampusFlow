@@ -8,12 +8,14 @@ dotenv.config()
 connectDB()
 
 const errormiddleware = require("./middleware/errorhandlemiddleware")
+const limiter = require("./middleware/ratelimitmiddleware")
 
 const app = express()
 app.use(cors())
 app.use(express.json())
+app.use(limiter)
+app.use("/api/auth", limiter, authRoutes)
 app.use("/api/user", userRoutes);
-app.use("/api/auth", authRoutes)
 app.use(errormiddleware)
 
 const
