@@ -109,16 +109,16 @@ const uploadProfilePhoto = async(req, res, next) => {
 
 const getProfilePhoto = async(req, res, next) => {
     try {
-        const user = await user.findById(req.user.id);
+        const User = await user.findById(req.user.id);
 
-        if (!user) {
+        if (!User) {
             return res.status(404).json({
                 success: false,
                 message: "User not found"
             });
         }
 
-        if (!user.profilePhotoKey) {
+        if (!User.profilePhotoKey) {
             return res.status(404).json({
                 success: false,
                 message: "Profile photo not found."
@@ -127,7 +127,7 @@ const getProfilePhoto = async(req, res, next) => {
 
         const command = new GetObjectCommand({
             Bucket: process.env.AWS_S3_BUCKET_NAME,
-            Key: user.profilePhotoKey
+            Key: User.profilePhotoKey
         });
 
         const imageUrl = await getSignedUrl(s3, command, {
