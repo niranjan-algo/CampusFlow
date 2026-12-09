@@ -4,7 +4,7 @@ const { PutObjectCommand } = require("@aws-sdk/client-s3");
 const crypto = require("crypto");
 const { GetObjectCommand } = require("@aws-sdk/client-s3");
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
-const getUserbyId = async(req, res) => {
+const getUserbyId = async(req, res, next) => {
     try {
         const users = await user.find().select("-password")
         res.status(200).json({
@@ -61,7 +61,7 @@ const updateuserbyid = async(req, res, next) => {
     }
 }
 
-const uploadProfilePhoto = async(req, res) => {
+const uploadProfilePhoto = async(req, res, next) => {
     try {
         if (!req.file) {
             return res.status(400).json({
@@ -105,7 +105,7 @@ const uploadProfilePhoto = async(req, res) => {
 };
 
 
-const getProfilePhoto = async(req, res) => {
+const getProfilePhoto = async(req, res, next) => {
     try {
         const user = await user.findById(req.user.id);
 
