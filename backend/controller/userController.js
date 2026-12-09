@@ -79,7 +79,7 @@ const uploadProfilePhoto = async(req, res) => {
             content: req.file.mimetype
         });
         await s3.send(command);
-        const updateUser = awaitUser.findByIdAndUpdate(
+        const updateUser = await User.findByIdAndUpdate(
             req.user.id, {
                 profilePhotoKey: fileName
             }, {
