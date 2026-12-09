@@ -107,7 +107,7 @@ const uploadProfilePhoto = async(req, res) => {
 
 const getProfilePhoto = async(req, res) => {
     try {
-        const user = await User.findById(req.user.id);
+        const user = await user.findById(req.user.id);
 
         if (!user) {
             return res.status(404).json({
