@@ -17,7 +17,7 @@ router.get("/updateuser",
     updateuserbyid
 )
 
-router.get("/upload-profile-photo",
+router.post("/upload-profile-photo",
     authmiddleware,
     upload.single("profilePhoto"),
     uploadProfilePhoto
