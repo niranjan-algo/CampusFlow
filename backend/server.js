@@ -20,6 +20,11 @@ app.use("/api/auth", limiter, authRoutes)
 app.use("/api/user", userRoutes);
 app.use(errormiddleware)
 
+const allowedorigins = [
+    "http://localhost:5173",
+    "https://campus-flow-sable-two.vercel.app"
+];
+
 const
     corsOptions = {
         origin: function(origin, callback) {
