@@ -66,9 +66,10 @@ const uploadProfilePhoto = async(req, res, next) => {
         if (!req.file) {
             return res.status(400).json({
                 success: false,
-                message: "Please upload an imamge",
-            })
+                message: "Please upload an image"
+            });
         }
+
         const fileExtension = req.file.mimetype.split("/")[1];
         const fileName = `profile-photos/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`;
 
@@ -76,8 +77,9 @@ const uploadProfilePhoto = async(req, res, next) => {
             Bucket: process.env.AWS_S3_BUCKET_NAME,
             Key: fileName,
             Body: req.file.buffer,
-            content: req.file.mimetype
+            ContentType: req.file.mimetype
         });
+
         await s3.send(command);
         const updatedUser = await user.findByIdAndUpdate(
             req.user.id, {
@@ -90,7 +92,7 @@ const uploadProfilePhoto = async(req, res, next) => {
             return res.status(404).json({
                 success: false,
                 message: "User not found"
-            })
+            });
         }
         return res.status(200).json({
             success: true,
@@ -100,10 +102,10 @@ const uploadProfilePhoto = async(req, res, next) => {
 
     } catch (error) {
         console.error("Profile photo upload error:", error);
+
         next(error)
     }
 };
-
 
 const getProfilePhoto = async(req, res, next) => {
     try {
