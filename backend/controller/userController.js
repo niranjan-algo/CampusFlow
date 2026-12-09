@@ -119,7 +119,7 @@ const getProfilePhoto = async(req, res) => {
         if (!user.profilePhotoKey) {
             return res.status(404).json({
                 success: false,
-                message: "Profile photo not found"
+                message: "Profile photo not found."
             });
         }
 
