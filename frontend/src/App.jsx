@@ -23,12 +23,14 @@ import FaultReports from "./pages/manager/fault-reports";
 import MaintenanceList from "./pages/manager/maintenance-list";
 import Navbar from "./components/navbar";
 import { Toaster }from "react-hot-toast";
+import Home from "./pages/home";
 function App() {
  return (
     <>
     <Toaster position="top-center"/>
   <BrowserRouter>
    <Routes>
+    <Route path="/" element={<Home/>}/>
     <Route path="/register" element={<Register />} />
     <Route path="/navbar" element={<Navbar/>}/>
     <Route path="/login" element={<Login />} />

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import logo from "../assets/logo.svg";
 function Navbar(){
 return(
          <nav className="flex justify-between items-center p-4 bg-amber-500">
