@@ -1,6 +1,5 @@
 function Navbar(){
 return(
-{/*
          <nav className="flex justify-between items-center p-4 bg-amber-500">
             <div className="flex gap-20">
             <Link to="/">
@@ -13,9 +12,8 @@ return(
                 <Link to="/register" className="font-bold">Register</Link>
                 </p>
                 <p className="font-bold pt-7">products</p>
-            </div> 
+            </div>
         </nav>
-        */}
     );
 }
 export default Navbar;

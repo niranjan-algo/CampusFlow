@@ -1,6 +1,5 @@
 
 import Navbar from "../components/navbar";
-{/*
 function Home() {
     return (
         <div>
@@ -10,5 +9,4 @@ function Home() {
         
     );
 }
-*/}
 export default Home;
