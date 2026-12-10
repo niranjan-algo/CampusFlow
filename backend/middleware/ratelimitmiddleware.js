@@ -4,7 +4,7 @@ const limiter = ratelimit({
     limit: 5,
     message: {
         success: false,
-        message: "Too many req,Try after sometimes"
+        message: "Too many req,Try after sometimes."
     },
     standardHeaders: "draft-8",
     legacyHeaders: false
